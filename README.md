@@ -1,77 +1,104 @@
-# Welcome to your new ignited app!
+# scanqr
+
+Updated on 2026-03-01.
+
+## Overview
 
 > The latest and greatest boilerplate for Infinite Red opinions
 
-This is the boilerplate that [Infinite Red](https://infinite.red) uses as a way to test bleeding-edge changes to our React Native stack.
+## Tech Stack
 
-- [Quick start documentation](https://github.com/infinitered/ignite/blob/master/docs/boilerplate/Boilerplate.md)
-- [Full documentation](https://github.com/infinitered/ignite/blob/master/docs/README.md)
+- Node.js
+- React
+- React Native
+- TypeScript
 
-## Getting Started
+Detected source languages:
+- TypeScript: 71 files
+- Markdown: 4 files
+- JavaScript: 4 files
+- Kotlin: 2 files
+- HTML: 1 files
+
+## Project Structure
+
+```text
+scanqr/
+- .gitignore
+- android/
+- app/
+- app.config.ts
+- app.json
+- assets/
+- babel.config.js
+- eas.json
+- ignite/
+- index.tsx
+- jest.config.js
+- metro.config.js
+- package.json
+- README.md
+- RELEASE_INFO.md
+- scripts/
+- test/
+- tsconfig.json
+- types/
+- yarn.lock
+```
+
+## Setup and Run
 
 ```bash
-yarn install
-yarn start
+cd /Users/<user>/Public/Workspace/Projects/scanqr
+npm install
+npm run start
+npm test
 ```
 
-To make things work on your local simulator, or on your phone, you need first to [run `eas build`](https://github.com/infinitered/ignite/blob/master/docs/expo/EAS.md). We have many shortcuts on `package.json` to make it easier:
+## Available NPM Scripts
 
-```bash
-yarn build:ios:sim # build for ios simulator
-yarn build:ios:device # build for ios device
-yarn build:ios:prod # build for ios device
+```text
+adb: adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081
+align-deps: npx expo install --fix
+android: expo run:android
+build:android:device: eas build --profile development:device --platform android --local
+build:android:preview: eas build --profile preview --platform android --local
+build:android:prod: eas build --profile production --platform android --local
+build:android:sim: eas build --profile development --platform android --local
+build:ios:device: eas build --profile development:device --platform ios --local
+build:ios:preview: eas build --profile preview --platform ios --local
+build:ios:prod: eas build --profile production --platform ios --local
+build:ios:sim: eas build --profile development --platform ios --local
+bundle:web: npx expo export --platform web
+compile: tsc --noEmit -p . --pretty
+depcruise: depcruise app --config .dependency-cruiser.js
+depcruise:graph: depcruise app --include-only "^app" --config .dependency-cruiser.js --output-type dot > app-dependency-graph.dot && dot -T svg app-dependency-graph.dot -o app-dependency-graph.svg && dot -T png app-dependency-graph.dot -o app-dependency-graph.png && rm app-dependency-graph.dot
+ios: expo run:ios
+lint: eslint . --fix
+lint:check: eslint .
+prebuild:clean: npx expo prebuild --clean
+serve:web: npx serve dist
+start: expo start --dev-client
+test: jest
+test:maestro: maestro test -e MAESTRO_APP_ID=com.pat.scanqr .maestro/flows
+test:watch: jest --watch
+web: expo start --web
 ```
 
-### `./assets` directory
+## Repository
 
-This directory is designed to organize and store various assets, making it easy for you to manage and use them in your application. The assets are further categorized into subdirectories, including `icons` and `images`:
+- Git branch: master
+- Working tree clean: Yes
+- Remotes:
+- github	https://github.com/trucuit/scanqr.git (fetch)
+- github	https://github.com/trucuit/scanqr.git (push)
 
-```tree
-assets
-├── icons
-└── images
-```
+## Notes
 
-**icons**
-This is where your icon assets will live. These icons can be used for buttons, navigation elements, or any other UI components. The recommended format for icons is PNG, but other formats can be used as well.
+- This README was generated from current source structure and build metadata.
+- Update commands and architecture details if project behavior changes.
 
-Ignite comes with a built-in `Icon` component. You can find detailed usage instructions in the [docs](https://github.com/infinitered/ignite/blob/master/docs/boilerplate/app/components/Icon.md).
+## Author
 
-**images**
-This is where your images will live, such as background images, logos, or any other graphics. You can use various formats such as PNG, JPEG, or GIF for your images.
-
-Another valuable built-in component within Ignite is the `AutoImage` component. You can find detailed usage instructions in the [docs](https://github.com/infinitered/ignite/blob/master/docs/Components-AutoImage.md).
-
-How to use your `icon` or `image` assets:
-
-```typescript
-import { Image } from 'react-native';
-
-const MyComponent = () => {
-  return (
-    <Image source={require('assets/images/my_image.png')} />
-  );
-};
-```
-
-## Running Maestro end-to-end tests
-
-Follow our [Maestro Setup](https://ignitecookbook.com/docs/recipes/MaestroSetup) recipe.
-
-## Next Steps
-
-### Ignite Cookbook
-
-[Ignite Cookbook](https://ignitecookbook.com/) is an easy way for developers to browse and share code snippets (or “recipes”) that actually work.
-
-### Upgrade Ignite boilerplate
-
-Read our [Upgrade Guide](https://ignitecookbook.com/docs/recipes/UpdatingIgnite) to learn how to upgrade your Ignite project.
-
-## Community
-
-⭐️ Help us out by [starring on GitHub](https://github.com/infinitered/ignite), filing bug reports in [issues](https://github.com/infinitered/ignite/issues) or [ask questions](https://github.com/infinitered/ignite/discussions).
-
-💬 Join us on [Slack](https://join.slack.com/t/infiniteredcommunity/shared_invite/zt-1f137np4h-zPTq_CbaRFUOR_glUFs2UA) to discuss.
-
-📰 Make our Editor-in-chief happy by [reading the React Native Newsletter](https://reactnativenewsletter.com/).
+- trung truc
+- GitHub: https://github.com/trucuit

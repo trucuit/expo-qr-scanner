@@ -98,4 +98,29 @@ web-build/
 
 # Dependency Graph Visualizations
 app-dependency-graph.svg
-app-dependency-graph.png
+app-dependency-graph.pngandroid/app/release.keystore
+
+.pnpm-store/
+.npm/
+dist/
+.build/
+.next/
+.astro/
+.cache/
+coverage/
+.gradle/
+android/.gradle/
+android/app/build/
+ios/build/
+DerivedData/
+*.apk
+*.aab
+*.xcarchive
+*.log
+.env
+.env.local
+.env.*.local
+venv/
+.venv/
+__pycache__/
+*.pyc

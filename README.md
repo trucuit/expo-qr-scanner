@@ -1,104 +1,102 @@
-# scanqr
+# ScanQR
 
-Updated on 2026-03-01.
+Ứng dụng quét mã QR đa nền tảng, xây dựng bằng React Native + Expo với template Ignite boilerplate.
 
-## Overview
+## 📋 Tính năng
 
-> The latest and greatest boilerplate for Infinite Red opinions
+- Quét mã QR & Barcode bằng camera
+- Lưu lịch sử quét
+- Chia sẻ kết quả quét
+- Hỗ trợ nhiều loại mã: QR, EAN, UPC, Code128,...
+- Giao diện tối giản, dễ sử dụng
 
-## Tech Stack
+## 🛠️ Công nghệ
 
-- Node.js
-- React
-- React Native
-- TypeScript
+- **Framework:** React Native (Expo)
+- **Language:** TypeScript
+- **Boilerplate:** [Ignite](https://github.com/infinitered/ignite)
+- **Testing:** Jest + Maestro E2E
 
-Detected source languages:
-- TypeScript: 71 files
-- Markdown: 4 files
-- JavaScript: 4 files
-- Kotlin: 2 files
-- HTML: 1 files
+## ⚙️ Cài đặt
 
-## Project Structure
+### Yêu cầu
 
-```text
-scanqr/
-- .gitignore
-- android/
-- app/
-- app.config.ts
-- app.json
-- assets/
-- babel.config.js
-- eas.json
-- ignite/
-- index.tsx
-- jest.config.js
-- metro.config.js
-- package.json
-- README.md
-- RELEASE_INFO.md
-- scripts/
-- test/
-- tsconfig.json
-- types/
-- yarn.lock
-```
+- Node.js >= 18
+- Yarn
+- Expo CLI
+- Android Studio / Xcode (cho native builds)
 
-## Setup and Run
+### 1. Clone & cài đặt
 
 ```bash
-cd /Users/<user>/Public/Workspace/Projects/scanqr
-npm install
-npm run start
-npm test
+git clone https://github.com/trucuit/scanqr.git
+cd scanqr
+yarn install
 ```
 
-## Available NPM Scripts
+### 2. Cấu hình
 
-```text
-adb: adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081
-align-deps: npx expo install --fix
-android: expo run:android
-build:android:device: eas build --profile development:device --platform android --local
-build:android:preview: eas build --profile preview --platform android --local
-build:android:prod: eas build --profile production --platform android --local
-build:android:sim: eas build --profile development --platform android --local
-build:ios:device: eas build --profile development:device --platform ios --local
-build:ios:preview: eas build --profile preview --platform ios --local
-build:ios:prod: eas build --profile production --platform ios --local
-build:ios:sim: eas build --profile development --platform ios --local
-bundle:web: npx expo export --platform web
-compile: tsc --noEmit -p . --pretty
-depcruise: depcruise app --config .dependency-cruiser.js
-depcruise:graph: depcruise app --include-only "^app" --config .dependency-cruiser.js --output-type dot > app-dependency-graph.dot && dot -T svg app-dependency-graph.dot -o app-dependency-graph.svg && dot -T png app-dependency-graph.dot -o app-dependency-graph.png && rm app-dependency-graph.dot
-ios: expo run:ios
-lint: eslint . --fix
-lint:check: eslint .
-prebuild:clean: npx expo prebuild --clean
-serve:web: npx serve dist
-start: expo start --dev-client
-test: jest
-test:maestro: maestro test -e MAESTRO_APP_ID=com.pat.scanqr .maestro/flows
-test:watch: jest --watch
-web: expo start --web
+Không yêu cầu API key hoặc biến môi trường đặc biệt. Cấu hình app trong:
+- `app.json` — Expo config
+- `app.config.ts` — Dynamic config
+- `eas.json` — EAS Build profiles
+
+### 3. Chạy ứng dụng
+
+```bash
+# Development (Expo Dev Client)
+yarn start
+
+# Android
+yarn android
+
+# iOS
+yarn ios
+
+# Web
+yarn web
 ```
 
-## Repository
+### 4. Build Production
 
-- Git branch: master
-- Working tree clean: Yes
-- Remotes:
-- github	https://github.com/trucuit/scanqr.git (fetch)
-- github	https://github.com/trucuit/scanqr.git (push)
+```bash
+# Android APK/AAB
+yarn build:android:prod
 
-## Notes
+# iOS IPA
+yarn build:ios:prod
+```
 
-- This README was generated from current source structure and build metadata.
-- Update commands and architecture details if project behavior changes.
+### 5. Testing
 
-## Author
+```bash
+# Unit tests
+yarn test
 
-- trung truc
-- GitHub: https://github.com/trucuit
+# E2E tests (Maestro)
+yarn test:maestro
+```
+
+## 📁 Cấu trúc
+
+```
+scanqr/
+├── app/           # Screens, components, navigation
+├── assets/        # Images, fonts
+├── ignite/        # Ignite CLI templates
+├── scripts/       # Build & utility scripts
+├── test/          # Test files
+└── types/         # TypeScript type definitions
+```
+
+## 🔒 Bảo mật
+
+Ứng dụng không yêu cầu auth credentials. Camera permission được request lúc runtime.
+
+## 📄 License
+
+All rights reserved.
+
+## 👤 Author
+
+**trung truc** — [GitHub](https://github.com/trucuit)

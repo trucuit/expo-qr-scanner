@@ -9,9 +9,9 @@
 ### Release Keystore Details:
 ```
 Keystore File Location: android/app/release.keystore
-Keystore Password: scanqr2025
+Keystore Password: [REDACTED - store in secure secret manager]
 Key Alias: scanqr-release
-Key Password: scanqr2025
+Key Password: [REDACTED - store in secure secret manager]
 ```
 
 ### Certificate Information:

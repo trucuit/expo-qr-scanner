@@ -42,7 +42,6 @@ yarn-error.log
 buck-out/
 \.buckd/
 *.keystore
-!debug.keystore
 
 # fastlane
 #
@@ -98,7 +97,9 @@ web-build/
 
 # Dependency Graph Visualizations
 app-dependency-graph.svg
-app-dependency-graph.pngandroid/app/release.keystore
+app-dependency-graph.png
+android/app/release.keystore
+android/app/debug.keystore
 
 .pnpm-store/
 .npm/
